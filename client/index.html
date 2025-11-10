@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🎨 Canvas</h1>
+    <div id="userCount">🟢 Users online: <span>1</span></div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <label>
+        <span>Color 🎨</span>
+        <input type="color" id="colorPicker" value="#000000" />
+      </label>
+
+      <label>
+        <span>Size ✏️</span>
+        <input type="range" id="brushSize" min="1" max="30" value="4" />
+      </label>
+
+      <button id="clearBtn" title="Clear Canvas">🧹 Clear</button>
+      <button id="undoBtn" title="Undo last stroke">↩️ Undo</button>
+      <button id="redoBtn" title="Redo last stroke">↪️Redo</button>
+    </div>
+
+    <div class="canvas-container">
+      <canvas id="drawArea" width="1000" height="600"></canvas>
+      <canvas id="cursorOverlay" width="1000" height="600"></canvas>
+    </div>
+  </main>
+
+  <footer>
+    <p>Made by Tanya Kumari</p>
+  </footer>
+</body>
+</html>
